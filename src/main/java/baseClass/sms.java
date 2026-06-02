@@ -1,0 +1,10 @@
+package baseClass;
+
+public class sms {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

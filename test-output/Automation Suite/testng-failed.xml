@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Automation Suite]" guice-stage="DEVELOPMENT">
+  <listeners>
+    <listener class-name="Utility.AnnotationTransformer"/>
+  </listeners>
+  <test thread-count="5" name="SMS Test(failed)">
+    <classes>
+      <class name="SubscriptionTest.SignUpAndSubscribe">
+        <methods>
+          <include name="setupChrome"/>
+          <include name="subscribeWithAdditionalPlan"/>
+        </methods>
+      </class> <!-- SubscriptionTest.SignUpAndSubscribe -->
+    </classes>
+  </test> <!-- SMS Test(failed) -->
+</suite> <!-- Failed suite [Automation Suite] -->

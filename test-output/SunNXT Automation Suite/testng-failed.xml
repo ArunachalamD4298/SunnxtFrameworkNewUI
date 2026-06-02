@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite thread-count="2" parallel="tests" name="Failed suite [SunNXT Automation Suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="2" parallel="tests" name="Firefox test(failed)">
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="UserOnBoard.UserCreation">
+        <methods>
+          <include name="createUser"/>
+          <include name="setupChrome"/>
+        </methods>
+      </class> <!-- UserOnBoard.UserCreation -->
+    </classes>
+  </test> <!-- Firefox test(failed) -->
+</suite> <!-- Failed suite [SunNXT Automation Suite] -->
