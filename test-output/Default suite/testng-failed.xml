@@ -3,12 +3,12 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="SubscriptionTest.SignUpAndSubscribe">
+      <class name="UserOnBoard.UserCreation">
         <methods>
-          <include name="subscribe"/>
           <include name="setupChrome"/>
+          <include name="userCreationInternational"/>
         </methods>
-      </class> <!-- SubscriptionTest.SignUpAndSubscribe -->
+      </class> <!-- UserOnBoard.UserCreation -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

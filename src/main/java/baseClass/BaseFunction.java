@@ -6,6 +6,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Parameters;
 
@@ -55,12 +56,15 @@ public class BaseFunction {
 
 public String randomEmailGenerator(){
     Random random =new Random();
-    String rand ="test"+Integer.toString(random.nextInt(10000))+"@hotmail.com";
+    String rand ="nptuae"+Integer.toString(random.nextInt(10000))+"@hotmail.com";
+    System.out.println(rand);
     return rand;
 }
 
 public void implicitWait(int seconds){
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(seconds));
 }
+
+
 
 }

@@ -1,6 +1,8 @@
 package pages;
 
 import Utility.Helper;
+
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -72,6 +74,9 @@ public class Signup extends Helper {
 
     private @FindBy(xpath ="//span[text()='Password must match in both fields']")
     WebElement incorrectPasswordError;
+    
+    @FindBy (xpath = "//label[text()='Data Protection Notice']")
+    private WebElement gdpr;
 
     public boolean isContinueBtnEnabled() {
         return continueBtn.isEnabled();
@@ -149,13 +154,21 @@ public boolean isDemographicHeaderDisplayed(){
             waitForElementToBeVisible(5,newPasswordField);
             System.out.println("Skipping typing: Testing empty password scenario.");
         }
-        if (isCreateAccountBtnEnabled()) {
-            createAccountBtn.click();
+        try {
+            if (gdpr.isDisplayed()) {
+                waitForElementToBeClickable(5, gdpr);
+                gdpr.click();
+            }
+        } catch (NoSuchElementException e) {
+            System.out.println("GDPR radio button not present");
         }
+
+        createAccountBtn.click();
+        
     }
 
     public void selectGender(String gender){
-        waitForElementToBeClickable(10,genderDropdown);
+        waitForElementToBeClickable(20,genderDropdown);
         if (!saveBtn.isEnabled()) {
             if (gender.equalsIgnoreCase("male")) {
                 genderDropdown.click();
@@ -198,5 +211,10 @@ public boolean isDemographicHeaderDisplayed(){
             throw new IllegalStateException("Age isn't in the range");
         }
         saveBtn.click();
+    }
+    
+    public void clickGdpr() {
+    	waitForElementToBeClickable(5, gdpr);
+    	gdpr.click();
     }
 }
